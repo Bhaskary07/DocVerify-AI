@@ -14,6 +14,7 @@
     table { width: 100%; border-collapse: collapse; margin-top: 10px; }
     th, td { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; }
   </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div id="auth-section" class="card">
@@ -94,5 +95,29 @@
   </div>
 
   <script src="app.js"></script>
+
+<div id="advanced-workflow-panel" class="card">
+  <h3>Triage, Tamper Check & Re-upload Controls</h3>
+  <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+    <select id="triage-risk-filter">
+      <option value="all">All Risk Levels</option>
+      <option value="High Risk">High Risk</option>
+      <option value="Needs Review">Needs Review</option>
+      <option value="Low Risk">Low Risk</option>
+    </select>
+    <button type="button" id="btn-load-triage">Refresh Triage Queue</button>
+    <button type="button" id="btn-run-tamper">Run Tamper & EXIF Check</button>
+    <select id="reupload-reason">
+      <option value="Blurry Passport">Blurry Passport</option>
+      <option value="Cut-off Transcript">Cut-off Transcript</option>
+      <option value="Missing Pages / Unreadable Text">Missing Pages / Unreadable Text</option>
+      <option value="Metadata / Details Mismatch">Metadata / Details Mismatch</option>
+      <option value="Certified Translation Required">Certified Translation Required</option>
+    </select>
+    <button type="button" id="btn-request-reupload">Send Re-upload Request</button>
+  </div>
+  <pre id="advanced-workflow-output" style="margin-top:12px; background:#f8fafc; padding:10px; border-radius:8px; overflow:auto;"></pre>
+</div>
+
 </body>
 </html>

@@ -216,3 +216,127 @@ async function runAIVerification() {
     }
   }
 }
+
+
+(function attachAdvancedWorkflowHandlers() {
+  const baseUrl = typeof API_BASE !== "undefined" ? API_BASE : "http://localhost:8000";
+  const outEl = () => document.getElementById("advanced-workflow-output");
+
+  const triageBtn = document.getElementById("btn-load-triage");
+  if (triageBtn) {
+    triageBtn.addEventListener("click", async () => {
+      const risk = document.getElementById("triage-risk-filter")?.value || "all";
+      const q = risk !== "all" ? `?risk_level=${encodeURIComponent(risk)}` : "";
+      const res = await fetch(`${baseUrl}/api/triage/queue${q}`);
+      const data = await res.json();
+      if (outEl()) outEl().textContent = JSON.stringify(data, null, 2);
+    });
+  }
+
+  const tamperBtn = document.getElementById("btn-run-tamper");
+  if (tamperBtn) {
+    tamperBtn.addEventListener("click", async () => {
+      const docId = typeof selectedDocId !== "undefined" && selectedDocId ? selectedDocId : "sample-doc";
+      const text = document.getElementById("ai-verify-text")?.value || "";
+      const docType = document.getElementById("doc-type")?.value || "Document";
+      const params = new URLSearchParams({ extracted_text: text, doc_type: docType });
+      const res = await fetch(`${baseUrl}/api/documents/${encodeURIComponent(docId)}/tamper-check?${params.toString()}`, {
+        method: "POST",
+      });
+      const data = await res.json();
+      if (outEl()) outEl().textContent = JSON.stringify(data, null, 2);
+    });
+  }
+
+  const reuploadBtn = document.getElementById("btn-request-reupload");
+  if (reuploadBtn) {
+    reuploadBtn.addEventListener("click", async () => {
+      const docId = typeof selectedDocId !== "undefined" && selectedDocId ? selectedDocId : "sample-doc";
+      const reason = document.getElementById("reupload-reason")?.value || "Blurry Passport";
+      const note = document.getElementById("edit-note")?.value || "";
+      const res = await fetch(`${baseUrl}/api/documents/${encodeURIComponent(docId)}/request-reupload`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reason, note }),
+      });
+      const data = await res.json();
+      if (outEl()) outEl().textContent = JSON.stringify(data, null, 2);
+    });
+  }
+})();
+
+/* ADV_WORKFLOW_V3 */
+(() => {
+  const api = (typeof API_BASE !== "undefined" && API_BASE) ? API_BASE : "http://127.0.0.1:8000";
+  const writeOut = (val) => {
+    const el = document.getElementById("advanced-workflow-output");
+    if (!el) return;
+    el.textContent = typeof val === "string" ? val : JSON.stringify(val, null, 2);
+  };
+  const runReq = async (url, opts) => {
+    writeOut("Loading...");
+    try {
+      const res = await fetch(url, opts);
+      const text = await res.text();
+      try { writeOut(JSON.parse(text)); } catch { writeOut("HTTP " + res.status + ": " + text); }
+    } catch (err) {
+      writeOut("Error: " + (err && err.message ? err.message : String(err)));
+    }
+  };
+  document.getElementById("btn-load-triage")?.addEventListener("click", () => {
+    const risk = document.getElementById("triage-risk-filter")?.value || "all";
+    const q = risk !== "all" ? "?risk_level=" + encodeURIComponent(risk) : "";
+    runReq(api + "/api/triage/queue" + q);
+  });
+  document.getElementById("btn-run-tamper")?.addEventListener("click", () => {
+    const id = (typeof selectedDocId !== "undefined" && selectedDocId) ? selectedDocId : "2d6f7bcf";
+    runReq(api + "/api/documents/" + encodeURIComponent(id) + "/tamper-check", { method: "POST" });
+  });
+  document.getElementById("btn-request-reupload")?.addEventListener("click", () => {
+    const id = (typeof selectedDocId !== "undefined" && selectedDocId) ? selectedDocId : "2d6f7bcf";
+    const reason = document.getElementById("reupload-reason")?.value || "Blurry Passport";
+    runReq(api + "/api/documents/" + encodeURIComponent(id) + "/request-reupload", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ reason })
+    });
+  });
+})();
+
+/* ADV_WORKFLOW_DOM_READY */
+document.addEventListener("DOMContentLoaded", () => {
+  const api = (typeof API_BASE !== "undefined" && API_BASE) ? API_BASE : "http://127.0.0.1:8000";
+  const showOut = (val) => {
+    const el = document.getElementById("advanced-workflow-output");
+    if (!el) return;
+    el.textContent = typeof val === "string" ? val : JSON.stringify(val, null, 2);
+  };
+  const runReq = async (url, opts) => {
+    showOut("Loading...");
+    try {
+      const res = await fetch(url, opts);
+      const text = await res.text();
+      try { showOut(JSON.parse(text)); } catch { showOut("HTTP " + res.status + ": " + text); }
+    } catch (err) {
+      showOut("Error: " + (err && err.message ? err.message : String(err)));
+    }
+  };
+  document.getElementById("btn-load-triage")?.addEventListener("click", () => {
+    const risk = document.getElementById("triage-risk-filter")?.value || "all";
+    const q = risk !== "all" ? "?risk_level=" + encodeURIComponent(risk) : "";
+    runReq(api + "/api/triage/queue" + q);
+  });
+  document.getElementById("btn-run-tamper")?.addEventListener("click", () => {
+    const id = (typeof selectedDocId !== "undefined" && selectedDocId) ? selectedDocId : "2d6f7bcf";
+    runReq(api + "/api/documents/" + encodeURIComponent(id) + "/tamper-check", { method: "POST" });
+  });
+  document.getElementById("btn-request-reupload")?.addEventListener("click", () => {
+    const id = (typeof selectedDocId !== "undefined" && selectedDocId) ? selectedDocId : "2d6f7bcf";
+    const reason = document.getElementById("reupload-reason")?.value || "Blurry Passport";
+    runReq(api + "/api/documents/" + encodeURIComponent(id) + "/request-reupload", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ reason })
+    });
+  });
+});
