@@ -204,8 +204,20 @@ def admin_update_role(email: str, payload: RoleUpdate):
     return {"email": email, "role": payload.role}
 
 
+import sys
+from pathlib import Path
 from fastapi import File, Form, UploadFile
-from backend.services.ai_service import AIService
+
+_ROOT_DIR = str(Path(__file__).resolve().parent.parent)
+_BACKEND_DIR = str(Path(__file__).resolve().parent)
+for _p in (_ROOT_DIR, _BACKEND_DIR):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+try:
+    from backend.services.ai_service import AIService
+except ModuleNotFoundError:
+    from services.ai_service import AIService
 
 _ai_service = AIService()
 
