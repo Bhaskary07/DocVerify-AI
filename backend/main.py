@@ -202,3 +202,23 @@ def admin_update_role(email: str, payload: RoleUpdate):
         raise HTTPException(status_code=400, detail="Invalid role.")
     USERS_DB[email]["role"] = payload.role
     return {"email": email, "role": payload.role}
+
+
+from fastapi import File, Form, UploadFile
+from backend.services.ai_service import AIService
+
+_ai_service = AIService()
+
+
+@app.post("/api/ai/verify")
+async def ai_verify_document(
+    text: str = Form(default=""),
+    file: UploadFile | None = File(default=None),
+):
+    filename = file.filename if file and file.filename else ""
+    content_bytes = await file.read() if file else b""
+    return _ai_service.verify_document(
+        text=text,
+        filename=filename,
+        content_bytes=content_bytes,
+    )
