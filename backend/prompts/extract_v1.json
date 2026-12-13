@@ -1,0 +1,11 @@
+{
+  "name": "document_field_extraction",
+  "version": "v1",
+  "system_prompt": "Extract key metadata fields present in the document text without inventing missing values.",
+  "output_schema": {
+    "has_institution": "boolean",
+    "has_date": "boolean",
+    "key_entities": ["string"],
+    "sources": ["string"]
+  }
+}

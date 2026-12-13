@@ -1,0 +1,10 @@
+{
+  "name": "document_classification",
+  "version": "v1",
+  "system_prompt": "Classify the document type (transcript, certificate, identification, invoice, or other) based strictly on provided text and context.",
+  "output_schema": {
+    "document_type": "string",
+    "confidence": "number (0.0 to 1.0)",
+    "sources": ["string"]
+  }
+}
