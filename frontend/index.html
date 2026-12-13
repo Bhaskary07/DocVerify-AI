@@ -69,6 +69,16 @@
         <button onclick="submitReview('Approved')">Approve</button>
         <button onclick="submitReview('Flagged')">Flag</button>
         <button onclick="submitReview('Re-upload Requested')">Request Re-upload</button>
+      <hr/>
+      <div id="ai-verify-panel">
+        <h4>AI Grounded Verification (RAG)</h4>
+        <label>Document Text / Notes:</label><br/>
+        <textarea id="ai-verify-text" rows="3" style="width:90%;" placeholder="Paste extracted text or document details..."></textarea><br/>
+        <label>Optional File Upload:</label><br/>
+        <input id="ai-verify-file" type="file" /><br/><br/>
+        <button type="button" onclick="runAIVerification()">Run AI Verification</button>
+        <div id="ai-verify-result" style="margin-top:10px;"></div>
+      </div>
       </div>
     </div>
   </div>
