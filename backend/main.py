@@ -234,3 +234,42 @@ async def ai_verify_document(
         filename=filename,
         content_bytes=content_bytes,
     )
+
+
+@app.get("/api/triage/queue")
+def get_triage_queue(
+    applicant_email: Optional[str] = None,
+    risk_level: Optional[str] = None,
+    doc_type: Optional[str] = None,
+    sort_by: str = "fraud_score",
+):
+    from backend.services.triage_service import filter_and_sort_submissions
+    docs = list_documents(applicant_email=applicant_email)
+    if isinstance(docs, dict) and "documents" in docs:
+        items = docs["documents"]
+    elif isinstance(docs, list):
+        items = docs
+    else:
+        items = []
+    return {
+        "queue": filter_and_sort_submissions(
+            items,
+            risk_level=risk_level,
+            doc_type=doc_type,
+            sort_by=sort_by,
+        )
+    }
+
+
+@app.post("/api/documents/{doc_id}/tamper-check")
+def check_document_tampering(doc_id: str, file_path: Optional[str] = None, extracted_text: Optional[str] = None, doc_type: Optional[str] = None):
+    from backend.services.tamper_service import analyze_document_tampering
+    return analyze_document_tampering(file_path=file_path, extracted_text=extracted_text, doc_type=doc_type)
+
+
+@app.post("/api/documents/{doc_id}/request-reupload")
+def request_document_reupload(doc_id: str, payload: dict):
+    from backend.services.reupload_service import build_reupload_request
+    reason = str(payload.get("reason") or "Blurry Passport")
+    note = str(payload.get("note") or "")
+    return build_reupload_request(doc_id=doc_id, reason=reason, reviewer_note=note)
