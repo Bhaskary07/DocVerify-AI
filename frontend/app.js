@@ -167,3 +167,52 @@ async function changeRole(email, role) {
   });
   loadAdminUsers();
 }
+
+
+async function runAIVerification() {
+  const resultEl = document.getElementById("ai-verify-result");
+  const textVal = document.getElementById("ai-verify-text").value || "";
+  const fileInput = document.getElementById("ai-verify-file");
+  const fileObj = fileInput && fileInput.files ? fileInput.files[0] : null;
+
+  if (resultEl) {
+    resultEl.innerHTML = "<p>Running grounded verification...</p>";
+  }
+
+  const formData = new FormData();
+  formData.append("text", textVal);
+  if (fileObj) {
+    formData.append("file", fileObj);
+  }
+
+  try {
+    const res = await fetch(`${API_BASE}/api/ai/verify`, {
+      method: "POST",
+      body: formData
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      if (resultEl) {
+        resultEl.innerHTML = `<p>Verification error: ${data.detail || res.status}</p>`;
+      }
+      return;
+    }
+
+    const sources = Array.isArray(data.sources) && data.sources.length
+      ? `<ul>${data.sources.map(s => `<li>${s}</li>`).join("")}</ul>`
+      : "<p>No knowledge base sources cited.</p>";
+
+    if (resultEl) {
+      resultEl.innerHTML = `
+        <p><strong>Status:</strong> ${data.status} (Confidence: ${data.confidence})</p>
+        <p><strong>Explanation:</strong> ${data.explanation}</p>
+        <p><strong>Cited Sources:</strong></p>
+        ${sources}
+      `;
+    }
+  } catch (err) {
+    if (resultEl) {
+      resultEl.innerHTML = `<p>Request failed: ${err.message}</p>`;
+    }
+  }
+}
