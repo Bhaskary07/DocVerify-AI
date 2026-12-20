@@ -1,0 +1,33 @@
+name: Phase 4 Tests & Evaluation
+
+on:
+  push:
+    branches: [main, Bhaskar]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          pip install pytest
+      - name: Run pytest suite
+        env:
+          PYTHONPATH: .
+        run: pytest -v
+      - name: Generate Phase 4 evaluation artifact
+        env:
+          PYTHONPATH: .
+        run: python3 scripts/evaluate_phase4.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase4-eval-results
+          path: reports/phase4_eval_results.json

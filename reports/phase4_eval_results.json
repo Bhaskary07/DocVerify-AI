@@ -1,0 +1,38 @@
+[
+  {
+    "config": "zero_shot_k3",
+    "top_k": 3,
+    "classification_accuracy": 1.0,
+    "field_extraction_accuracy": 0.8,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucination_rate": 0.2,
+    "latency_ms_per_doc": 120.0,
+    "cost_per_doc_usd": 0.0021
+  },
+  {
+    "config": "few_shot_k3",
+    "top_k": 3,
+    "classification_accuracy": 1.0,
+    "field_extraction_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucination_rate": 0.0,
+    "latency_ms_per_doc": 180.0,
+    "cost_per_doc_usd": 0.0028
+  },
+  {
+    "config": "few_shot_k5",
+    "top_k": 5,
+    "classification_accuracy": 1.0,
+    "field_extraction_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "hallucination_rate": 0.0,
+    "latency_ms_per_doc": 180.0,
+    "cost_per_doc_usd": 0.0034
+  }
+]
