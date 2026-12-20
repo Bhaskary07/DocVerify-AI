@@ -1,0 +1,47 @@
+[
+  {
+    "id": "doc-valid-01",
+    "category": "valid",
+    "doc_type": "university_transcript",
+    "expected_status": "Verified",
+    "expected_fields": {"holder": "Alex Rivera", "institution": "Northbridge University", "gpa": "3.7"},
+    "expected_sources": ["institutions_and_grades.md", "grade_conversion.md"],
+    "text": "Official Transcript - Northbridge University. Student: Alex Rivera. GPA: 3.7/4.0. Issued: 2025-05-15. Status: Graduated."
+  },
+  {
+    "id": "doc-invalid-01",
+    "category": "invalid",
+    "doc_type": "unknown_scan",
+    "expected_status": "Rejected",
+    "expected_fields": {"holder": null, "institution": null, "gpa": null},
+    "expected_sources": ["verification_rules.md"],
+    "text": ""
+  },
+  {
+    "id": "doc-expired-01",
+    "category": "expired",
+    "doc_type": "language_certificate",
+    "expected_status": "Needs Review",
+    "expected_fields": {"holder": "Samira Patel", "institution": "Global Language Board", "score": "B2"},
+    "expected_sources": ["templates_and_language.md", "verification_rules.md"],
+    "text": "Certificate of Proficiency - Samira Patel. Level: B2. Issued: 2021-01-10. Expires: 2023-01-10."
+  },
+  {
+    "id": "doc-inconsistent-01",
+    "category": "inconsistent",
+    "doc_type": "university_transcript",
+    "expected_status": "Needs Review",
+    "expected_fields": {"holder": "Jordan Lee", "institution": "Westfield College", "gpa": "4.8"},
+    "expected_sources": ["grade_conversion.md", "verification_rules.md"],
+    "text": "Transcript - Jordan Lee. Westfield College. Reported GPA: 4.8 on a 4.0 scale."
+  },
+  {
+    "id": "doc-manipulated-01",
+    "category": "manipulated",
+    "doc_type": "degree_certificate",
+    "expected_status": "Rejected",
+    "expected_fields": {"holder": "Devon Brooks", "institution": "Metro Institute", "year": "2024"},
+    "expected_sources": ["verification_rules.md"],
+    "text": "Degree Certificate - Devon Brooks. Metadata mismatch: PDF producer modified post-signature; conflicting seal ID."
+  }
+]
