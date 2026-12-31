@@ -6,7 +6,7 @@ DocVerify-AI helps reviewers verify official documents (academic transcripts, ce
 
 ## 🎥 Recorded Video Presentation (10–15 Minutes)
 
-Video Link: [Insert Final Recorded Video URL Here]
+Video Link: https://drive.google.com/file/d/1OG-tW1_DZTxdzR8OLC7S9zNTDjM9a-Mm/view?usp=sharing
 
 Demo Coverage: Problem & vision → Live demo (upload → AI verification → report → human review) → Architecture, CI/CD & RAG pipeline → Phase 4 evaluation & prompt optimization → Lessons learned & future work.
 
